@@ -1,0 +1,192 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans,"Anthropic Sans",sans-serif)}
+.wrap{padding:16px 0}
+.tab-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}
+.tab{padding:7px 14px;border-radius:20px;font-size:13px;font-weight:500;cursor:pointer;border:1.5px solid var(--color-border-secondary);color:var(--color-text-secondary);background:transparent;transition:all .15s}
+.tab.active{border-color:transparent;color:#fff}
+.tab[data-job="0"].active{background:#534AB7}
+.tab[data-job="1"].active{background:#0F6E56}
+.tab[data-job="2"].active{background:#993C1D}
+.tab[data-job="3"].active{background:#185FA5}
+.panel{display:none}.panel.active{display:block}
+.job-header{border-radius:10px;padding:14px 18px;margin-bottom:16px}
+.job-header h2{font-size:17px;font-weight:500;margin-bottom:4px}
+.job-header p{font-size:13px;opacity:.85}
+.j0 .job-header{background:#EEEDFE;color:#3C3489}
+.j1 .job-header{background:#E1F5EE;color:#085041}
+.j2 .job-header{background:#FAECE7;color:#712B13}
+.j3 .job-header{background:#E6F1FB;color:#0C447C}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{font-size:12px;font-weight:500;color:var(--color-text-secondary);text-align:left;padding:6px 10px;border-bottom:1px solid var(--color-border-tertiary)}
+td{padding:8px 10px;border-bottom:1px solid var(--color-border-tertiary);vertical-align:top;color:var(--color-text-primary)}
+td:first-child{font-weight:500;width:30%;color:var(--color-text-secondary)}
+td:nth-child(2){width:35%}
+td:nth-child(3){width:35%}
+.badge{display:inline-block;padding:2px 9px;border-radius:12px;font-size:11px;font-weight:500;white-space:nowrap}
+.ok{background:#E1F5EE;color:#085041}
+.warn{background:#FAEEDA;color:#633806}
+.bad{background:#FCEBEB;color:#791F1F}
+.score-bar-wrap{margin-top:18px;background:var(--color-background-secondary);border-radius:10px;padding:14px 18px}
+.score-bar-wrap h3{font-size:13px;font-weight:500;color:var(--color-text-secondary);margin-bottom:10px}
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.bar-label{font-size:12px;color:var(--color-text-secondary);width:110px;flex-shrink:0}
+.bar-track{flex:1;height:8px;background:var(--color-border-tertiary);border-radius:4px;overflow:hidden}
+.bar-fill{height:100%;border-radius:4px;transition:width .4s ease}
+.j0 .bar-fill{background:#534AB7}
+.j1 .bar-fill{background:#0F6E56}
+.j2 .bar-fill{background:#993C1D}
+.j3 .bar-fill{background:#185FA5}
+.bar-pct{font-size:12px;font-weight:500;width:32px;text-align:right;color:var(--color-text-primary)}
+.note{margin-top:14px;padding:10px 14px;background:var(--color-background-secondary);border-radius:8px;font-size:12px;color:var(--color-text-secondary);line-height:1.6}
+.verdict{display:inline-block;margin-top:8px;padding:3px 12px;border-radius:12px;font-size:12px;font-weight:500}
+.verdict.high{background:#E1F5EE;color:#085041}
+.verdict.mid{background:#FAEEDA;color:#633806}
+.verdict.low{background:#FCEBEB;color:#791F1F}
+</style>
+<div class="wrap">
+<div class="tab-row">
+  <button class="tab active" data-job="0" onclick="showJob(0)">① 공공기관 PMO</button>
+  <button class="tab" data-job="1" onclick="showJob(1)">② 보건의료 데이터 분석</button>
+  <button class="tab" data-job="2" onclick="showJob(2)">③ 디지털헬스케어 기획</button>
+  <button class="tab" data-job="3" onclick="showJob(3)">④ 공공데이터 BI 기획</button>
+</div>
+
+<!-- JOB 0 -->
+<div class="panel active j0" id="panel0">
+<div class="job-header">
+  <h2>공공기관 PMO / 사업관리</h2>
+  <p>타깃 기관: 보건복지부 산하기관, KHIS, 심평원, 질병청 등 IT정보화사업 담당 부서</p>
+</div>
+<table>
+<thead><tr><th>요구 역량</th><th>현재 보유 여부</th><th>평가</th></tr></thead>
+<tbody>
+<tr><td>IT 정보화사업 기획·운영 경험</td><td>m-care 사업 2년차, RFP 작성, 예산 집행관리(18억)</td><td><span class="badge ok">충족 ★</span></td></tr>
+<tr><td>WBS·일정·리스크 관리</td><td>프로젝트 일정·성과 모니터링, K-CURE PM 경험</td><td><span class="badge ok">충족 ★</span></td></tr>
+<tr><td>다부처·유관기관 커뮤니케이션</td><td>중앙부처, 지자체, 유관기관 협업 실무 경험</td><td><span class="badge ok">충족 ★</span></td></tr>
+<tr><td>보건의료 도메인 이해</td><td>보건의료정보관리사 자격증 + 보건관리학 전공</td><td><span class="badge ok">충족 ★</span></td></tr>
+<tr><td>정보처리기사 or IT-PMP</td><td>정보처리기사 현재 준비 중</td><td><span class="badge warn">취득 예정</span></td></tr>
+<tr><td>PMP / 감리 자격</td><td>미보유</td><td><span class="badge warn">장기 보완</span></td></tr>
+<tr><td>예산집행·행정 역량</td><td>1차년도 집행률 98%, 리포팅 자동화(VBA) 경험</td><td><span class="badge ok">충족 ★</span></td></tr>
+</tbody>
+</table>
+<div class="score-bar-wrap">
+  <h3>역량 충족도</h3>
+  <div class="bar-row"><span class="bar-label">도메인 지식</span><div class="bar-track"><div class="bar-fill" style="width:95%"></div></div><span class="bar-pct">95%</span></div>
+  <div class="bar-row"><span class="bar-label">사업관리 경험</span><div class="bar-track"><div class="bar-fill" style="width:92%"></div></div><span class="bar-pct">92%</span></div>
+  <div class="bar-row"><span class="bar-label">기술 자격증</span><div class="bar-track"><div class="bar-fill" style="width:70%"></div></div><span class="bar-pct">70%</span></div>
+  <div class="bar-row"><span class="bar-label">커뮤니케이션</span><div class="bar-track"><div class="bar-fill" style="width:90%"></div></div><span class="bar-pct">90%</span></div>
+</div>
+<div class="note">
+  <strong>종합 의견</strong><br>
+  지금 하고 있는 일이 이미 이 직무예요. 현 직무 연장선으로 이직·내부 전환 모두 가능하고 경쟁력이 가장 높아요. 정보처리기사 취득 시 서류 통과율 대폭 상승. 갭이 거의 없는 <em>즉시 지원 가능</em> 직무.
+  <span class="verdict high">즉시 지원 가능 ✓</span>
+</div>
+</div>
+
+<!-- JOB 1 -->
+<div class="panel j1" id="panel1">
+<div class="job-header">
+  <h2>보건의료 데이터 분석가 / 기획자</h2>
+  <p>타깃 기관: 건강보험심사평가원, 국민건강보험공단, 질병관리청, 국립중앙의료원, 병원 데이터센터</p>
+</div>
+<table>
+<thead><tr><th>요구 역량</th><th>현재 보유 여부</th><th>평가</th></tr></thead>
+<tbody>
+<tr><td>보건의료 도메인 이해</td><td>보건관리학 전공 + 보건의료정보관리사</td><td><span class="badge ok">충족 ★</span></td></tr>
+<tr><td>SQL / 데이터 쿼리</td><td>SQLD 자격증 보유</td><td><span class="badge ok">충족</span></td></tr>
+<tr><td>통계분석 (SAS / R)</td><td>SAS Base 합격 (2025.07), 사회조사분석사 2급</td><td><span class="badge ok">충족</span></td></tr>
+<tr><td>Python 분석 (pandas, sklearn)</td><td>KT 교육에서 ML 모델 생성 경험, 실무 활용도 미검증</td><td><span class="badge warn">보완 필요</span></td></tr>
+<tr><td>데이터 시각화 (BI 툴)</td><td>공공임데이터 대시보드, 재난위험도 시각화 경험</td><td><span class="badge ok">충족</span></td></tr>
+<tr><td>석사 학위 (일부 공공기관)</td><td>학사 졸업 (보건관리학)</td><td><span class="badge bad">일부 공고 불가</span></td></tr>
+<tr><td>임상데이터 분석 경험</td><td>K-CURE 임상데이터 표준 작성, 품질관리 경험</td><td><span class="badge ok">충족</span></td></tr>
+</tbody>
+</table>
+<div class="score-bar-wrap">
+  <h3>역량 충족도</h3>
+  <div class="bar-row"><span class="bar-label">도메인 지식</span><div class="bar-track"><div class="bar-fill" style="width:92%"></div></div><span class="bar-pct">92%</span></div>
+  <div class="bar-row"><span class="bar-label">통계/분석 도구</span><div class="bar-track"><div class="bar-fill" style="width:78%"></div></div><span class="bar-pct">78%</span></div>
+  <div class="bar-row"><span class="bar-label">Python 실무</span><div class="bar-track"><div class="bar-fill" style="width:45%"></div></div><span class="bar-pct">45%</span></div>
+  <div class="bar-row"><span class="bar-label">학위 요건</span><div class="bar-track"><div class="bar-fill" style="width:60%"></div></div><span class="bar-pct">60%</span></div>
+</div>
+<div class="note">
+  <strong>종합 의견</strong><br>
+  자격증 스택(빅데이터분석기사·SQLD·SAS)은 강점. 단 국립중앙의료원 등 연구직 계열은 <strong>석사 필수</strong>인 경우가 많아요. 병원 데이터팀·심평원 계약직 분석 포지션은 학사도 지원 가능. Python 포트폴리오(Kaggle 또는 개인 프로젝트) 1~2개 준비하면 경쟁력 확보.
+  <span class="verdict mid">3개월 준비 후 지원 권장</span>
+</div>
+</div>
+
+<!-- JOB 2 -->
+<div class="panel j2" id="panel2">
+<div class="job-header">
+  <h2>디지털헬스케어 정책·서비스 기획</h2>
+  <p>타깃 기관: 한국디지털헬스케어진흥재단, 보건산업진흥원, 연구원 계열, 헬스케어 스타트업 기획팀</p>
+</div>
+<table>
+<thead><tr><th>요구 역량</th><th>현재 보유 여부</th><th>평가</th></tr></thead>
+<tbody>
+<tr><td>보건의료 정책 이해</td><td>복지부 사업 운영, ESG·홍보 기획 경험</td><td><span class="badge ok">충족 ★</span></td></tr>
+<tr><td>서비스 기획 / 정책 기획서 작성</td><td>디지털헬스케어 정책 기획서 작성 경험</td><td><span class="badge ok">충족</span></td></tr>
+<tr><td>AI/디지털 기술 이해</td><td>AICE Associate, 의료 AI 활용 연구팀 검토 경험</td><td><span class="badge ok">충족</span></td></tr>
+<tr><td>산업 동향 분석·리포팅</td><td>정책 보고서·기획서 작성 실무 경험</td><td><span class="badge ok">충족</span></td></tr>
+<tr><td>민간(스타트업) 실무 감각</td><td>공공기관 경험만 있음, 민간 서비스 기획 경험 없음</td><td><span class="badge warn">공공 계열 한정</span></td></tr>
+<tr><td>UX/서비스 설계 지식</td><td>m-care 시스템 화면 설계 참여 경험 있음</td><td><span class="badge warn">기초 수준</span></td></tr>
+<tr><td>보건산업 네트워크</td><td>유관기관 협업 경험, 중앙부처 접점 보유</td><td><span class="badge ok">충족</span></td></tr>
+</tbody>
+</table>
+<div class="score-bar-wrap">
+  <h3>역량 충족도</h3>
+  <div class="bar-row"><span class="bar-label">정책 이해도</span><div class="bar-track"><div class="bar-fill" style="width:90%"></div></div><span class="bar-pct">90%</span></div>
+  <div class="bar-row"><span class="bar-label">기획 문서화</span><div class="bar-track"><div class="bar-fill" style="width:85%"></div></div><span class="bar-pct">85%</span></div>
+  <div class="bar-row"><span class="bar-label">민간 서비스 감각</span><div class="bar-track"><div class="bar-fill" style="width:40%"></div></div><span class="bar-pct">40%</span></div>
+  <div class="bar-row"><span class="bar-label">UX/기술 설계</span><div class="bar-track"><div class="bar-fill" style="width:50%"></div></div><span class="bar-pct">50%</span></div>
+</div>
+<div class="note">
+  <strong>종합 의견</strong><br>
+  공공·연구원 계열 기획직은 즉시 지원 가능 수준. 민간 헬스케어 스타트업은 UX 감각과 서비스 설계 역량 요구가 높아 갭이 큰 편. 공공기관 기획팀이나 진흥원 계열을 1차 타깃으로 잡는 게 현실적이에요.
+  <span class="verdict mid">기관 유형 선별 후 지원 가능</span>
+</div>
+</div>
+
+<!-- JOB 3 -->
+<div class="panel j3" id="panel3">
+<div class="job-header">
+  <h2>공공데이터 BI / 대시보드 기획·분석</h2>
+  <p>타깃 기관: 데이터전문기관(NIA), 통계청 계열, 보건의료 공공데이터 활용 프로젝트, SI 컨설팅사</p>
+</div>
+<table>
+<thead><tr><th>요구 역량</th><th>현재 보유 여부</th><th>평가</th></tr></thead>
+<tbody>
+<tr><td>데이터 시각화·대시보드 설계</td><td>공공임데이터 수요 시각화, 재난위험도 대시보드 제작</td><td><span class="badge ok">충족</span></td></tr>
+<tr><td>공공 도메인 이해</td><td>공공기관 데이터 활용 프로젝트 경험</td><td><span class="badge ok">충족 ★</span></td></tr>
+<tr><td>SQL / 데이터 추출</td><td>SQLD 자격증 보유</td><td><span class="badge ok">충족</span></td></tr>
+<tr><td>BI 툴 (Tableau, Power BI 등)</td><td>실습 경험 불명확, 주로 Python/VBA 활용</td><td><span class="badge warn">보완 필요</span></td></tr>
+<tr><td>요구사항 분석·기획 문서화</td><td>RFP 작성, 화면 설계, 산출물 품질관리 경험</td><td><span class="badge ok">충족</span></td></tr>
+<tr><td>Python 데이터 처리</td><td>EDA·ML 교육 이수, 실무 적용 수준 보완 필요</td><td><span class="badge warn">보완 필요</span></td></tr>
+<tr><td>통계 분석 기초</td><td>사회조사분석사 2급, SAS Base, 빅데이터분석기사</td><td><span class="badge ok">충족</span></td></tr>
+</tbody>
+</table>
+<div class="score-bar-wrap">
+  <h3>역량 충족도</h3>
+  <div class="bar-row"><span class="bar-label">시각화·대시보드</span><div class="bar-track"><div class="bar-fill" style="width:72%"></div></div><span class="bar-pct">72%</span></div>
+  <div class="bar-row"><span class="bar-label">공공 도메인</span><div class="bar-track"><div class="bar-fill" style="width:90%"></div></div><span class="bar-pct">90%</span></div>
+  <div class="bar-row"><span class="bar-label">BI 툴 숙련도</span><div class="bar-track"><div class="bar-fill" style="width:40%"></div></div><span class="bar-pct">40%</span></div>
+  <div class="bar-row"><span class="bar-label">Python 실무</span><div class="bar-track"><div class="bar-fill" style="width:48%"></div></div><span class="bar-pct">48%</span></div>
+</div>
+<div class="note">
+  <strong>종합 의견</strong><br>
+  기획 쪽은 충족도가 높지만 <strong>BI 툴(Tableau/Power BI) 실습 경험</strong>이 없으면 실무 포지션 경쟁에서 밀려요. Tableau Public으로 포트폴리오 1~2개 만들면 단기 보완 가능. 단독 직무보다 PMO + 분석 겸직 포지션에서 시너지가 나는 직무예요.
+  <span class="verdict mid">1~2개월 툴 습득 후 지원 가능</span>
+</div>
+</div>
+</div>
+
+<script>
+function showJob(n){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('panel'+n).classList.add('active');
+  document.querySelectorAll('.tab')[n].classList.add('active');
+}
+</script>
